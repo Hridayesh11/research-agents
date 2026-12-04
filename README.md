@@ -36,6 +36,18 @@ python main.py "Impact of AI on farming"
 Open `report.md` to read the result. Each successful run replaces the
 previous report.
 
+## Run in a browser
+
+With the virtual environment active, start the local server:
+
+```cmd
+python web.py
+```
+
+Open http://127.0.0.1:8765, enter a topic, and select **Generate report**.
+The report appears on the page and can be downloaded as Markdown. Press
+`Ctrl+C` in Command Prompt to stop the server.
+
 ## Research limitations
 
 The Researcher uses Gemini's existing knowledge. Live Google Search
