@@ -1,4 +1,5 @@
 import json
+import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -62,8 +63,11 @@ class ResearchHandler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    with ThreadingHTTPServer(("127.0.0.1", 8765), ResearchHandler) as server:
-        print("Research and Report Assistant is running at http://127.0.0.1:8765", flush=True)
+    configured_port = os.environ.get("PORT")
+    address = ("0.0.0.0", int(configured_port)) if configured_port else ("127.0.0.1", 8765)
+    with ThreadingHTTPServer(address, ResearchHandler) as server:
+        host, port = server.server_address
+        print(f"Research and Report Assistant is listening at http://{host}:{port}", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:

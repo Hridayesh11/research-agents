@@ -15,7 +15,7 @@ Use Python 3.12 and open Command Prompt in the project folder.
 ```cmd
 python -m venv venv
 venv\Scripts\activate.bat
-python -m pip install google-genai python-dotenv
+python -m pip install -r requirements.txt
 ```
 
 Create a `.env` file beside `main.py` with this line:
@@ -47,6 +47,17 @@ python web.py
 Open http://127.0.0.1:8765, enter a topic, and select **Generate report**.
 The report appears on the page and can be downloaded as Markdown. Press
 `Ctrl+C` in Command Prompt to stop the server.
+
+## Deploy on Render
+
+Create a Python Web Service from this repository's `main` branch. Set the build
+command to `pip install -r requirements.txt` and the start command to
+`python web.py`. Set `PYTHON_VERSION` to `3.12.10` and add
+`GEMINI_API_KEY` in the service's environment settings. Render provides
+`PORT` automatically. Open the service URL and submit a test topic.
+
+Anyone with access to the deployed page can generate reports using the
+server's Gemini quota.
 
 ## Research limitations
 

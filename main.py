@@ -1,3 +1,4 @@
+import os
 import sys
 from pathlib import Path
 
@@ -10,9 +11,9 @@ from agents_def import build_planner, build_researcher, build_reviewer, build_wr
 
 def generate_report(topic):
     project_dir = Path(__file__).resolve().parent
-    api_key = dotenv_values(project_dir / ".env").get("GEMINI_API_KEY")
+    api_key = os.environ.get("GEMINI_API_KEY") or dotenv_values(project_dir / ".env").get("GEMINI_API_KEY")
     if not api_key:
-        raise ValueError("GEMINI_API_KEY is missing or empty in .env.")
+        raise ValueError("Set GEMINI_API_KEY in the server environment or in your local .env file.")
 
     with genai.Client(api_key=api_key) as client:
         print("Planning research...")
