@@ -1,0 +1,43 @@
+# Research and Report Assistant
+
+Give the assistant a topic and it saves a Markdown report to `report.md`.
+
+The Planner breaks the topic into three or four questions. The Researcher
+answers each one. The Writer drafts a report from the combined notes. The
+Reviewer compares the draft with those notes and can request revisions.
+The program allows up to two review rounds. If neither round approves the
+draft, it saves the latest revision and says that it was saved without approval.
+
+## Setup on Windows
+
+Use Python 3.12 and open Command Prompt in the project folder.
+
+```cmd
+python -m venv venv
+venv\Scripts\activate.bat
+python -m pip install google-genai python-dotenv
+```
+
+Create a `.env` file beside `main.py` with this line:
+
+```dotenv
+GEMINI_API_KEY=your_key_here
+```
+
+Replace `your_key_here` with a key from a Free Tier project in Google AI
+Studio. Keep the key private. `.gitignore` excludes `.env` and `venv/`.
+
+## Run
+
+```cmd
+python main.py "Impact of AI on farming"
+```
+
+Open `report.md` to read the result. Each successful run replaces the
+previous report.
+
+## Research limitations
+
+The Researcher uses Gemini's existing knowledge. Live Google Search
+grounding was unavailable to the Free Tier project used for this build.
+Verify important claims against independent sources before relying on them.
